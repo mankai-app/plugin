@@ -59,6 +59,7 @@
   ],
   "availableCustomGenres": ["Isekai", "Slice of Life"],
   "availableCustomSorts": ["Title"],
+  "authentication": null,
   "configs": [
     {
       "key": "text_config",

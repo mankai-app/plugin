@@ -34,6 +34,10 @@ for (const dirEntry of readdirSync(srcDir, { withFileTypes: true })) {
   mkdirSync(outFolder, { recursive: true });
   const entryPoints = [
     "isOnline.ts",
+    "loginBasic.ts",
+    "loginWeb.ts",
+    "isLoggedIn.ts",
+    "logout.ts",
     "getSuggestion.ts",
     "search.ts",
     "getList.ts",

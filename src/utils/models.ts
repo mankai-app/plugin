@@ -99,6 +99,17 @@ interface DetailedManga extends Manga, DetailedMangaLocalization {
   localizations?: Record<string, DetailedMangaLocalization>;
 }
 
+interface WebLoginCookie {
+  name: string;
+  value: string;
+  domain: string;
+  path: string;
+  secure: boolean;
+  httpOnly: boolean;
+  /** Expiration time in Unix seconds. Omitted for session cookies. */
+  expires?: number;
+}
+
 export { Genre, ReadingDirection, Status };
 export type {
   Chapter,
@@ -113,4 +124,5 @@ export type {
   MangaUpdateRequest,
   SortBy,
   StatusFilter,
+  WebLoginCookie,
 };
