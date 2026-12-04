@@ -1,1 +1,1 @@
-async function o(e){return!1}var i=o;export{i as default};
+async function o(e){console.log("Checking cookies for web login")}var i=o;export{i as default};
