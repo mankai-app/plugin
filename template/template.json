@@ -1,4 +1,5 @@
 {
+  "$schema": "https://mankai.app/js-plugin.schema.json",
   "id": "template",
   "name": "Template Plugin",
   "version": "1.0.0",
