@@ -21,18 +21,7 @@
       ],
       "availableCustomSorts": [
         "依標題排序"
-      ],
-      "configs": {
-        "select_config": {
-          "name": "選擇設定",
-          "description": "從清單中選擇一個選項。",
-          "options": {
-            "option1": "選項一",
-            "option2": "選項二",
-            "option3": "選項三"
-          }
-        }
-      }
+      ]
     },
     "ja": {
       "name": "テンプレートプラグイン",
@@ -108,11 +97,29 @@
       "description": "A simple select configuration option.",
       "type": "select",
       "defaultValue": "option1",
-      "options": [
-        "option1",
-        "option2",
-        "option3"
-      ]
+      "choices": {
+        "values": [
+          "option1",
+          "option2",
+          "option3"
+        ],
+        "names": {
+          "option1": "Option One",
+          "option2": "Option Two",
+          "option3": "Option Three"
+        }
+      },
+      "localizations": {
+        "zh-Hant": {
+          "name": "選擇設定",
+          "description": "從清單中選擇一個選項。",
+          "choices": {
+            "option1": "選項一",
+            "option2": "選項二",
+            "option3": "選項三"
+          }
+        }
+      }
     },
     {
       "key": "slider_config",
@@ -120,9 +127,11 @@
       "description": "A simple slider configuration option.",
       "type": "slider",
       "defaultValue": 50,
-      "min": 0,
-      "max": 100,
-      "step": 10
+      "number": {
+        "min": 0,
+        "max": 100,
+        "step": 10
+      }
     },
     {
       "key": "color_config",
@@ -130,7 +139,74 @@
       "description": "A color with adjustable opacity.",
       "type": "color",
       "defaultValue": "#F2E4C9FF",
-      "supportsOpacity": true
+      "color": {
+        "supportsOpacity": true
+      }
+    },
+    {
+      "key": "advanced_group",
+      "name": "Advanced",
+      "type": "group",
+      "group": {
+        "items": [
+          {
+            "key": "multi_select_config",
+            "name": "Multi-Select Config",
+            "description": "Choose multiple options from the list.",
+            "type": "multiSelect",
+            "defaultValue": [
+              "option1",
+              "option3"
+            ],
+            "choices": {
+              "values": [
+                "option1",
+                "option2",
+                "option3"
+              ]
+            }
+          },
+          {
+            "key": "list_page",
+            "name": "List Settings",
+            "type": "page",
+            "visibility": {
+              "requiresTrue": "boolean_config"
+            },
+            "page": {
+              "icon": {
+                "system": {
+                  "name": "list.bullet",
+                  "color": "#3564B2"
+                }
+              },
+              "items": [
+                {
+                  "key": "list_group",
+                  "name": "Custom Items",
+                  "type": "group",
+                  "group": {
+                    "items": [
+                      {
+                        "key": "editable_list_config",
+                        "name": "Editable List Config",
+                        "type": "editableList",
+                        "defaultValue": [
+                          "Example item"
+                        ],
+                        "list": {
+                          "placeholder": "Add an item",
+                          "lineLimit": 5
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   ],
   "cooldown": {
