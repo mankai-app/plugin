@@ -250,7 +250,7 @@
     "getMangas": "async function o(n){console.log(`Retrieving mangas for IDs: ${n.join(\", \")}`)}var a=o;export{a as default};\n",
     "getMangaUpdates": "async function e(a){console.log(`Checking updates for ${a.length} mangas`)}var t=e;export{t as default};\n",
     "getDetailedManga": "async function t(e){console.log(`Retrieving detailed information for manga with ID: ${e}`)}var a=t;export{a as default};\n",
-    "getChapter": "async function a(e,t){console.log(`Retrieving chapter ${t.id} for manga ${e.title}`)}var i=a;export{i as default};\n",
+    "getChapter": "async function a(e,t){console.log(`Retrieving chapter ${t.id} for manga ${e.title}`)}var r=a;export{r as default};\n",
     "getImage": "async function r(e){console.log(`Retrieving image from URL: ${e}`)}var g=r;export{g as default};\n"
   }
 }
