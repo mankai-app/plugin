@@ -1,1 +1,0 @@
-async function s(l,t=null,n=null,e=null,r=null,u=null){console.log(`Retrieving manga list for page ${l}, genre: ${t}, status: ${n}, custom genre: ${e}, sort by: ${r}, custom sort: ${u}`)}var o=s;export{o as default};

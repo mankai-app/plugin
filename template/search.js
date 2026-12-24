@@ -1,1 +1,0 @@
-async function a(l,t,n=null,e=null,r=!1,u=null,o=null,s=null){console.log(`Searching for manga by ${r?"author":"title"} with query: ${l} on page: ${t}, genre: ${n}, status: ${e}, custom genre: ${u}, sort by: ${o}, custom sort: ${s}`)}var i=a;export{i as default};
