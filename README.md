@@ -4,11 +4,11 @@ A template for creating JavaScript plugins for [Mankai](https://github.com/manka
 
 ## Getting Started
 
-Create a repository from this template, then install dependencies with [Bun](https://bun.sh/) and rename the template directory:
+Create a repository from this template, then install dependencies with [Bun](https://bun.sh/) and create a new plugin:
 
 ```bash
 bun install
-mv src/template src/my-plugin
+bun run create my-plugin
 ```
 
 Update `src/my-plugin/meta.json` and implement the functions in that directory. Replace the placeholder `repository` and `updatesUrl` values, or remove them to let the build action fill them automatically.
@@ -16,11 +16,36 @@ Update `src/my-plugin/meta.json` and implement the functions in that directory. 
 ## Development
 
 ```bash
-bun run dev    # Run src/main.ts in watch mode for local testing
-bun run build  # Build plugins into dist/
+bun run dev                            # Run src/main.ts in watch mode for local testing
+bun run create <plugin-id>             # Create a new plugin from src/.template and test/.template.json
+bun run test <plugin-id> <config.json> # Test plugin functions in the Playwright runtime
+bun run build                          # Build plugins into dist/ (ignores plugins starting with ".")
 ```
 
-Add your local test code to `src/main.ts`. The build packages each plugin as `dist/<directory>/<plugin-id>.json`.
+To test plugin functions, create a JSON file containing a list of calls, each with a `function` name, optional `args`, and optional initial `configs` (merged over defaults from `meta.json`):
+
+```json
+[
+  {
+    "function": "isOnline"
+  },
+  {
+    "function": "getList",
+    "args": [1, "action", 1],
+    "configs": {
+      "text_config": "Custom Text"
+    }
+  }
+]
+```
+
+Then run:
+
+```bash
+bun run test my-plugin test/my-plugin.json
+```
+
+The build packages each plugin as `dist/<directory>/<plugin-id>.json`.
 
 ## Build Action
 

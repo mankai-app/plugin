@@ -1,0 +1,31 @@
+[
+  {
+    "function": "isOnline"
+  },
+  {
+    "function": "getList",
+    "args": [1, "action", 1],
+    "configs": {
+      "text_config": "Custom Text"
+    }
+  },
+  {
+    "function": "search",
+    "args": ["example", 1]
+  },
+  {
+    "function": "getDetailedManga",
+    "args": ["manga-1"]
+  },
+  {
+    "function": "getChapter",
+    "args": [
+      { "id": "manga-1", "title": "Example Manga" },
+      { "id": "chapter-1", "title": "Chapter 1" }
+    ]
+  },
+  {
+    "function": "getImage",
+    "args": ["https://example.com/page-1.jpg"]
+  }
+]

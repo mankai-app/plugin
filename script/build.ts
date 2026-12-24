@@ -28,8 +28,18 @@ const builtPlugins: {
 }[] = [];
 
 for (const dirEntry of readdirSync(srcDir, { withFileTypes: true })) {
-  if (!dirEntry.isDirectory() || dirEntry.name === "utils") continue;
+  if (
+    !dirEntry.isDirectory() ||
+    dirEntry.name === "utils" ||
+    dirEntry.name.startsWith(".")
+  )
+    continue;
   const folder = `${srcDir}/${dirEntry.name}`;
+  const metaPath = `${folder}/meta.json`;
+  const meta = JSON.parse(readFileSync(metaPath, "utf8"));
+  const id = meta.id;
+  if (typeof id === "string" && id.startsWith(".")) continue;
+
   const outFolder = `${distDir}/${dirEntry.name}`;
   mkdirSync(outFolder, { recursive: true });
   const entryPoints = [
@@ -61,10 +71,6 @@ for (const dirEntry of readdirSync(srcDir, { withFileTypes: true })) {
     });
   }
   console.log(`✅ Bundle created for ${dirEntry.name}`);
-
-  const metaPath = `${folder}/meta.json`;
-  const meta = JSON.parse(readFileSync(metaPath, "utf8"));
-  const id = meta.id;
 
   const markdownFiles = readdirSync(folder, { withFileTypes: true }).filter(
     (file) => file.isFile() && extname(file.name).toLowerCase() === ".md",
